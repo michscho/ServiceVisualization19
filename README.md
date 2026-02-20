@@ -19,57 +19,45 @@ JavaFX desktop application for modelling and visualising services based on Franc
 ## Prerequisites
 
 - macOS (Intel or Apple Silicon) / Linux / Windows
-- JDK 17+ (recommended for current setup)
+- JDK 17+
 - Maven 3.x
 
-## First-Time Setup
+## Quick Start
 
-This project depends on two local Franca snapshot artifacts. Install them once:
+1. Make scripts executable (once):
 
 ```bash
-mvn install:install-file \
-  -Dfile=repo/org.franca.core-0.13.1-SNAPSHOT.jar \
-  -DgroupId=org.franca.core \
-  -DartifactId=org.franca.core \
-  -Dversion=0.13.1-SNAPSHOT \
-  -Dpackaging=jar \
-  -DgeneratePom=true
-
-mvn install:install-file \
-  -Dfile=repo/org.franca.core.dsl-0.13.1-SNAPSHOT.jar \
-  -DgroupId=org.franca.core.dsl \
-  -DartifactId=org.franca.core.dsl \
-  -Dversion=0.13.1-SNAPSHOT \
-  -Dpackaging=jar \
-  -DgeneratePom=true
+chmod +x start.sh scripts/dev.sh
 ```
 
-## Build
+2. Start the app:
 
 ```bash
-mvn -U -DskipTests clean package dependency:copy-dependencies
+./start.sh
 ```
 
-## Run
+This runs `setup + build + run` in one command.
+
+## Dev Script Commands
+
+Use `scripts/dev.sh` for individual steps:
 
 ```bash
-JP=$(ls target/dependency/javafx-*.jar | tr '\n' ':')
-CP="target/classes:$(ls target/dependency/*.jar | tr '\n' ':')"
-java --enable-native-access=javafx.graphics \
-  --module-path "$JP" \
-  --add-modules javafx.controls,javafx.fxml,javafx.swing \
-  -cp "$CP" \
-  tum.franca.main.MainApp
+./scripts/dev.sh check   # validates Java/Maven and required local jars
+./scripts/dev.sh setup   # installs Franca snapshots into local ~/.m2
+./scripts/dev.sh build   # mvn clean package + copy dependencies
+./scripts/dev.sh run     # runs app from build output
+./scripts/dev.sh start   # setup + build + run
 ```
 
 ## Troubleshooting
 
-- Missing Franca artifacts:
-  - Re-run the two `mvn install:install-file` commands above.
+- `Missing required command: java` or `mvn`:
+  - Install JDK 17+ and Maven 3.x, then re-run `./scripts/dev.sh check`.
+- `Missing file: repo/org.franca...jar`:
+  - Verify the repo was cloned with the `repo/` directory intact.
 - JavaFX module/classpath issues:
-  - Re-run `mvn -U -DskipTests clean package dependency:copy-dependencies`.
-- If `target/` creates lots of file changes:
-  - `target/` is git-ignored in `.gitignore`.
+  - Re-run `./scripts/dev.sh build`.
 
 ## Notes
 
