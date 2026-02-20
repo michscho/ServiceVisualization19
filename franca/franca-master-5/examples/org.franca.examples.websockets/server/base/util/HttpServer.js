@@ -18,7 +18,7 @@ function HttpServer() {
 	this.http = require('http');
 	this.url = require('url');
 	this.fs = require('fs');
-	this.mime = require('mime');
+	this.mime = require('mime-types');
 	this.domain = require('domain');
 	this.httpDomain = this.domain.create();
 }
@@ -50,7 +50,7 @@ HttpServer.prototype.init = function(port, root) {
 
 HttpServer.prototype.readFile = function(res, pathname) {
 	//console.log('Reading file: "' + pathname + '"');
-	var mimetype = this.mime.lookup(pathname);
+	var mimetype = this.mime.lookup(pathname) || 'application/octet-stream';
 	
 	this.fs.readFile(pathname, {encoding: 'utf8'}, function (err, data) {
 		if (err) {
@@ -68,4 +68,3 @@ HttpServer.prototype.readFile = function(res, pathname) {
 		}
 	});       
 };
-

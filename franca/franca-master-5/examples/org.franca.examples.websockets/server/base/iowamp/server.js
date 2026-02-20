@@ -59,6 +59,9 @@ Server.prototype.onConnection = function(client) {
 
 	// React if client sends a message
 	client.on('message', function(data) {
+		if (typeof data !== 'string') {
+			data = data.toString();
+		}
 		_this.onMessage(client, data);
 	});
 

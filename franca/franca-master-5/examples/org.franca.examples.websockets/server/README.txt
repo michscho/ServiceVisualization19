@@ -1,12 +1,12 @@
 --------------------------------------------------------------------------------------------------
 
-This example Websocket server is implemented in JavaScript based on node.js and websocket.io.
+This example Websocket server is implemented in JavaScript based on node.js and ws.
 
 --------------------------------------------------------------------------------------------------
 
 INSTALLATION:
 1. Install node.js: Visit http://nodejs.org and click on the Install button to get started.
-2. Install node.js modules by "npm install" (will install mime and websocket.io).
+2. Install node.js modules by "npm install" (will install mime-types, ws and log4js).
 
 --------------------------------------------------------------------------------------------------
 
