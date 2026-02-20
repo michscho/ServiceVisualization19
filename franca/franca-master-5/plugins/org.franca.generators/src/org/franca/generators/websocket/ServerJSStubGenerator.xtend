@@ -27,8 +27,7 @@ class ServerJSStubGenerator {
 	var logger = log4js.getLogger('«api.fileName»');
 
 	function «getFileName(api)»(port) {
-		this.wsio = require('websocket.io');
-		this.socket = this.wsio.listen(port);
+		this.socket = new (require('ws').Server)({ port: port });
 		this.server = new (require('«genPathToRoot(api.package)»base/iowamp/server'))();
 		«FOR attribute : api.attributes»
 		this.«attribute.name» = null;

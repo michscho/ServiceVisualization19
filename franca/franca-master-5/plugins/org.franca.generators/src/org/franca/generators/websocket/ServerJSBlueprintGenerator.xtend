@@ -32,7 +32,7 @@ class ServerJSBlueprintGenerator {
 	 * by Franca's WAMP/Websocket generator in org.franca.generators.websocket. 
 	 * 
 	 * The server is implemented in JavaScript and is based on node.js and
-	 * the websocket.io library.
+	 * the ws library.
 	 */
 	
 	// create http server and listen to port 8080
