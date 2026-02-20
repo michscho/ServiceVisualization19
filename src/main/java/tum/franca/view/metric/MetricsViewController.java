@@ -28,10 +28,10 @@ public class MetricsViewController {
 	@FXML
 	public void initialize() throws Exception {
 		TreeTableColumn<MetricsEntry, String> metricsName = new TreeTableColumn<MetricsEntry, String>("Metrics Name");
-		metricsName.impl_setWidth(200);
+		metricsName.setPrefWidth(200);
 		TreeTableColumn<MetricsEntry, String> metricsValue = new TreeTableColumn<MetricsEntry, String>("Value");
 		TreeTableColumn<MetricsEntry, String> metricsDescription = new TreeTableColumn<MetricsEntry, String>("Description");
-		metricsDescription.impl_setWidth(450);
+		metricsDescription.setPrefWidth(450);
 		
 		tableView.getColumns().addAll(metricsName,metricsValue, metricsDescription);
 
